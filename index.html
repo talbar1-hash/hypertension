@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>דף עבודה אינטראקטיבי - יתר לחץ דם</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Heebo', sans-serif;
+            background: linear-gradient(135deg, #fff5f5 0%, #fed7d7 100%);
+        }
+        .animate-pop {
+            animation: pop 0.3s ease-out;
+        }
+        @keyframes pop {
+            0% { transform: scale(0.95); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body class="min-h-screen text-slate-800 p-4 md:p-8">
+
+    <div id="app-container" class="max-w-3xl mx-auto">
+        <!-- Main Card -->
+        <div class="bg-white rounded-[2rem] shadow-2xl overflow-hidden border border-red-100 transition-all">
+            
+            <!-- Header Section -->
+            <div class="bg-red-600 p-8 text-white relative">
+                <div class="flex items-center justify-between relative z-10">
+                    <div>
+                        <h1 class="text-3xl font-black mb-1">יתר לחץ דם</h1>
+                        <p class="text-red-100 font-medium opacity-90">דף עבודה אינטראקטיבי מסכם</p>
+                    </div>
+                    <div class="bg-white/20 p-3 rounded-2xl backdrop-blur-sm">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div id="progress-wrapper" class="px-8 pt-6">
+                <div class="flex justify-between text-sm font-bold text-red-600 mb-2">
+                    <span id="progress-status">שאלה 1 מתוך 10</span>
+                    <span id="percentage-status">0%</span>
+                </div>
+                <div class="h-2 w-full bg-red-50 rounded-full overflow-hidden">
+                    <div id="progress-fill" class="h-full bg-red-500 transition-all duration-500 w-[10%] shadow-[0_0_8px_rgba(239,68,68,0.4)]"></div>
+                </div>
+            </div>
+
+            <!-- Question Area -->
+            <div id="quiz-screen" class="p-8">
+                <div id="question-box" class="animate-pop">
+                    <h2 id="question-text" class="text-2xl font-bold text-slate-800 mb-8 leading-tight"></h2>
+                    
+                    <div id="options-container" class="grid grid-cols-1 gap-4">
+                        <!-- Options will be here -->
+                    </div>
+
+                    <!-- Visual Aid (SVG) -->
+                    <div class="mt-10 p-6 bg-slate-50 rounded-3xl border border-dashed border-slate-200 flex flex-col items-center">
+                        <div id="illustration">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-2 font-medium uppercase tracking-wider">עזר ויזואלי ללימוד</p>
+                    </div>
+                </div>
+
+                <!-- Controls -->
+                <div class="flex justify-between items-center mt-10 pt-6 border-t border-slate-100">
+                    <button id="prev-btn" onclick="prevQuestion()" class="px-6 py-3 rounded-xl font-bold text-slate-400 hover:text-slate-600 transition-all disabled:opacity-30" disabled>הקודם</button>
+                    
+                    <button id="next-btn" onclick="nextQuestion()" class="bg-red-50 text-red-600 px-8 py-3 rounded-xl font-bold hover:bg-red-100 transition-all flex items-center gap-2">
+                        הבא
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                    </button>
+
+                    <button id="submit-btn" onclick="finishQuiz()" class="hidden bg-green-600 text-white px-10 py-4 rounded-2xl font-black text-lg shadow-lg shadow-green-200 hover:bg-green-700 transition-all transform active:scale-95">הגש דף עבודה</button>
+                </div>
+            </div>
+
+            <!-- Result Screen (Hidden) -->
+            <div id="result-screen" class="hidden p-12 text-center animate-pop">
+                <div class="w-24 h-24 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                </div>
+                <h2 class="text-3xl font-black text-slate-800 mb-2">כל הכבוד! סיימת.</h2>
+                <p class="text-slate-500 mb-8 text-lg">להלן סיכום הניקוד שלך:</p>
+                
+                <div class="inline-block bg-red-600 text-white rounded-[2.5rem] p-12 shadow-2xl mb-12">
+                    <div class="text-sm font-bold opacity-80 uppercase tracking-widest mb-2">ציון סופי</div>
+                    <div id="final-score" class="text-8xl font-black">0</div>
+                    <div class="text-xl font-bold mt-2 opacity-90">מתוך 100</div>
+                </div>
+
+                <div id="review-section" class="text-right space-y-6 mt-4">
+                    <!-- Feedback details here -->
+                </div>
+
+                <button onclick="location.reload()" class="mt-12 text-slate-400 font-bold hover:text-red-600 transition-all">ביצוע מחדש</button>
+            </div>
+
+        </div>
+        <div class="text-center mt-6 text-slate-400 text-sm font-medium">דף עבודה קרדיולוגי אינטראקטיבי &copy; 2024</div>
+    </div>
+
+    <script>
+        const quizData = [
+            {
+                q: "על פי המדדים המקובלים, מהם ערכי לחץ הדם הנחשבים לתקינים ואופטימליים אצל מבוגר?",
+                o: ["140/90 מ\"מ כספית", "120/80 מ\"מ כספית", "100/60 מ\"מ כספית", "160/100 מ\"מ כספית"],
+                a: 1,
+                e: "ערך של 120/80 נחשב לאופטימלי לשמירה על כלי הדם."
+            },
+            {
+                q: "אדם נמדד בערכים של 150/100 מ\"מ כספית בשתי מדידות שונות. כיצד הוא יוגדר?",
+                o: ["לחץ דם תקין", "תת-לחץ דם (Hypotension)", "יתר לחץ דם (Hypertension)", "מצב של דופק איטי"],
+                a: 2,
+                e: "כל ערך מעל 140/90 באופן עקבי מוגדר כיתר לחץ דם."
+            },
+            {
+                q: "מהו ההבדל המרכזי בין יתר לחץ דם 'ראשוני' ל'שניוני'?",
+                o: ["ראשוני מופיע רק אצל ספורטאים", "ראשוני הוא ללא גורם אורגני ידוע, בעוד שניוני נובע ממחלה אחרת", "שניוני תמיד קל יותר לטיפול", "אין שום הבדל ביניהם"],
+                a: 1,
+                e: "יתר לחץ דם ראשוני (כ-95% מהמקרים) הוא אדיופטי - ללא גורם ספציפי מזוהה."
+            },
+            {
+                q: "איזה מבין גורמי הסיכון הבאים נחשב ל'גורם סיכון הפיך' שניתן לשנותו?",
+                o: ["גיל מתקדם", "היסטוריה משפחתית (גנטיקה)", "צריכת נתרן (מלח) גבוהה", "מוצא אתני"],
+                a: 2,
+                e: "תזונה, משקל ופעילות גופנית הם גורמים הפיכים בשליטתנו."
+            },
+            {
+                q: "מהי המטרה העיקרית של 'מניעה ראשונית' בתחום הקרדיולוגיה?",
+                o: ["ביצוע החייאה במקרה של דום לב", "מניעת הופעת המחלה מלכתחילה על ידי אימוץ אורח חיים בריא", "טיפול תרופתי לאחר שכבר קרה אירוע מוחי", "אבחון סרטן ריאות"],
+                a: 1,
+                e: "מניעה ראשונית מתמקדת באוכלוסייה בריאה כדי למנוע מחלות בעתיד."
+            },
+            {
+                q: "מה מייצג הערך הסיסטולי (הערך העליון) במדידת לחץ דם?",
+                o: ["הלחץ בעורקים בזמן התכווצות חדרי הלב", "הלחץ בעורקים בזמן מנוחת הלב", "קצב פעימות הלב לדקה", "רמת החמצן בדם"],
+                a: 0,
+                e: "סיסטולה היא שלב ההתכווצות והזרקת הדם לעורקים."
+            },
+            {
+                q: "מדוע יתר לחץ דם זכה לכינוי 'הרוצח השקט'?",
+                o: ["כי הוא גורם לצרידות", "כי לרוב הוא אינו מלווה בתסמינים עד שנוצר נזק קשה", "כי הוא פוגע רק בלילה", "כי הוא גורם לאיבוד שמיעה"],
+                a: 1,
+                e: "אנשים רבים חיים עם לחץ דם גבוה מבלי לדעת על כך, עד שהם סובלים משבץ או התקף לב."
+            },
+            {
+                q: "איזה איבר בגוף עלול להיפגע כתוצאה מיתר לחץ דם לא מאוזן לאורך זמן?",
+                o: ["הכליות (אי ספיקה)", "העיניים (פגיעה ברשתית)", "המוח (אירוע מוחי)", "כל התשובות נכונות"],
+                a: 3,
+                e: "לחץ דם גבוה פוגע בכלי דם קטנים בכל איברי המטרה בגוף."
+            },
+            {
+                q: "מהו הטיפול הלא-תרופתי המומלץ ביותר להורדת לחץ דם?",
+                o: ["הגברת צריכת קפאין", "הפחתת צריכת מלח (נתרן)", "עישון סיגריות קלות", "הימנעות מוחלטת משתיית מים"],
+                a: 1,
+                e: "צמצום מלח מפחית אגירת נוזלים ומוריד את הלחץ על דפנות העורקים."
+            },
+            {
+                q: "כיצד מערכת העצבים הסימפתטית (מצבי סטרס) משפיעה על לחץ הדם?",
+                o: ["היא גורמת להרחבת עורקים", "היא מעלה את קצב הלב ומכווצת כלי דם", "היא מורידה את תפוקת הלב", "אין לה השפעה על כלי הדם"],
+                a: 1,
+                e: "במצבי 'הילחם או ברח', המערכת מעלה דופק וכיווץ עורקים להעלאת הלחץ."
+            }
+        ];
+
+        let currentIdx = 0;
+        let userAnswers = new Array(quizData.length).fill(null);
+
+        function initQuiz() {
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const data = quizData[currentIdx];
+            document.getElementById('question-text').innerText = data.q;
+            document.getElementById('question-box').classList.remove('animate-pop');
+            void document.getElementById('question-box').offsetWidth; // trigger reflow
+            document.getElementById('question-box').classList.add('animate-pop');
+
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            data.o.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = `w-full text-right p-5 rounded-2xl border-2 transition-all flex items-center gap-4 group ${
+                    userAnswers[currentIdx] === idx 
+                    ? 'border-red-500 bg-red-50 shadow-md ring-1 ring-red-500' 
+                    : 'border-slate-100 hover:border-red-200 hover:bg-slate-50'
+                }`;
+                btn.onclick = () => selectOption(idx);
+                
+                const indicator = document.createElement('div');
+                indicator.className = `w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm transition-colors ${
+                    userAnswers[currentIdx] === idx ? 'bg-red-500 text-white' : 'bg-slate-100 text-slate-400 group-hover:bg-red-100'
+                }`;
+                indicator.innerText = idx + 1;
+
+                btn.appendChild(indicator);
+                const text = document.createElement('span');
+                text.className = "font-medium text-lg";
+                text.innerText = opt;
+                btn.appendChild(text);
+
+                optionsContainer.appendChild(btn);
+            });
+
+            updateNavigation();
+            updateProgress();
+        }
+
+        function selectOption(idx) {
+            userAnswers[currentIdx] = idx;
+            showQuestion();
+        }
+
+        function nextQuestion() {
+            if (currentIdx < quizData.length - 1) {
+                currentIdx++;
+                showQuestion();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentIdx > 0) {
+                currentIdx--;
+                showQuestion();
+            }
+        }
+
+        function updateNavigation() {
+            const nextBtn = document.getElementById('next-btn');
+            const submitBtn = document.getElementById('submit-btn');
+            const prevBtn = document.getElementById('prev-btn');
+
+            prevBtn.disabled = currentIdx === 0;
+
+            if (currentIdx === quizData.length - 1) {
+                nextBtn.classList.add('hidden');
+                submitBtn.classList.remove('hidden');
+                
+                const allAnswered = userAnswers.every(ans => ans !== null);
+                submitBtn.disabled = !allAnswered;
+                submitBtn.style.opacity = allAnswered ? "1" : "0.5";
+            } else {
+                nextBtn.classList.remove('hidden');
+                submitBtn.classList.add('hidden');
+            }
+        }
+
+        function updateProgress() {
+            const step = 100 / quizData.length;
+            const progress = (currentIdx + 1) * step;
+            const answeredCount = userAnswers.filter(a => a !== null).length;
+            
+            document.getElementById('progress-fill').style.width = progress + '%';
+            document.getElementById('progress-status').innerText = `שאלה ${currentIdx + 1} מתוך ${quizData.length}`;
+            document.getElementById('percentage-status').innerText = Math.round((answeredCount / quizData.length) * 100) + '% הושלם';
+        }
+
+        function finishQuiz() {
+            let score = 0;
+            const reviewSection = document.getElementById('review-section');
+            reviewSection.innerHTML = '<h3 class="text-xl font-black mb-6 text-slate-700">פירוט תשובות:</h3>';
+
+            quizData.forEach((item, i) => {
+                const isCorrect = userAnswers[i] === item.a;
+                if (isCorrect) score += 10;
+
+                const feedback = document.createElement('div');
+                feedback.className = `p-6 rounded-3xl border-2 ${isCorrect ? 'bg-green-50 border-green-100' : 'bg-red-50 border-red-100'}`;
+                feedback.innerHTML = `
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="w-6 h-6 rounded-full ${isCorrect ? 'bg-green-500' : 'bg-red-500'} text-white flex items-center justify-center text-xs font-bold">${isCorrect ? '✓' : '✕'}</span>
+                        <h4 class="font-bold text-slate-800">שאלה ${i + 1}: ${item.q}</h4>
+                    </div>
+                    <p class="text-sm text-slate-600 mb-2">תשובתך: <span class="font-bold">${item.o[userAnswers[i]]}</span></p>
+                    ${!isCorrect ? `<p class="text-sm text-green-700 font-bold mb-2 underline decoration-green-200 decoration-4">התשובה הנכונה: ${item.o[item.a]}</p>` : ''}
+                    <div class="mt-3 p-3 bg-white/50 rounded-xl text-xs text-slate-500 italic border border-white/80"><strong>הסבר קליני:</strong> ${item.e}</div>
+                `;
+                reviewSection.appendChild(feedback);
+            });
+
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('progress-wrapper').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden
